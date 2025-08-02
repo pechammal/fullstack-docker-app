@@ -1,0 +1,27 @@
+pipeline {
+  agent any
+
+  stages {
+    stage('Clone') {
+      steps {
+        git url: 'https://github.com/pechammal/fullstack-docker-app.git'  // replace if needed
+      }
+    }
+
+    stage('Build Images') {
+      steps {
+        script {
+          sh 'docker-compose build'
+        }
+      }
+    }
+
+    stage('Start Containers') {
+      steps {
+        script {
+          sh 'docker-compose up -d'
+        }
+      }
+    }
+  }
+}
